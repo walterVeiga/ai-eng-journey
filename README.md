@@ -38,20 +38,23 @@ a portfolio in *AI for network operations* rather than generic demos.
 
 | # | Module | Weeks | Project to build | Status |
 |---|---|---|---|---|
-| 0 | Engineering foundations: typed Python, async, Pydantic, FastAPI, testing, Docker, `uv` | 1 | `ai-eng-journey` skeleton | 🟡 in progress |
-| 1 | ML & deep learning fundamentals | 2–3 | `alarm-burst-predictor`: predict alarm storms | ⬜ |
-| 2 | How LLMs work: tokenization, attention, transformers, sampling | 4–5 | `mini-gpt`: a small GPT trained on a domain corpus | ⬜ |
-| 3 | LLM APIs, prompt & context engineering, structured outputs | 6–7 | `alarm-normalizer`: multi-vendor alarms → validated canonical objects | ⬜ |
-| 4 | Embeddings, vector search & RAG | 8–10 | `golden-book-rag`: Q&A over alarm dictionaries, runbooks and specs | ⬜ |
-| 5 | Evaluation: making quality measurable | 11–12 | `evalkit`: a reusable eval harness with a CI gate | ⬜ |
-| 6 | Agents, tool use & multi-agent systems | 13–15 | `rca-agent`: alarm-storm triage and root-cause hypotheses (portfolio #1) | ⬜ |
-| 7 | MCP & agentic coding | 16–17 | `fmu-mcp-server`: fault-management tools over MCP | ⬜ |
-| 8 | Fine-tuning & open models | 18–19 | `alarm-slm`: an on-prem small model vs. a frontier model | ⬜ |
-| 9 | Production LLMOps | 20–21 | Productionise `golden-book-rag` + `rca-agent` (portfolio #2) | ⬜ |
-| 10 | Security, guardrails & responsible AI | 22 | `SECURITY.md`, threat model, red-team suite | ⬜ |
-| — | Capstone & portfolio | 23–24 | Polish the 3 portfolio systems, demos, write-ups | ⬜ |
+| 0 | [Engineering foundations](PLAN.md#module-0--engineering-foundations): typed Python, async, Pydantic, FastAPI, testing, Docker, `uv` | 1 | `ai-eng-journey` skeleton | 🟡 in progress |
+| 1 | [ML & deep learning fundamentals](PLAN.md#module-1--ml--deep-learning-fundamentals) | 2–3 | `alarm-burst-predictor`: predict alarm storms | ⬜ |
+| 2 | [How LLMs work](PLAN.md#module-2--how-llms-work): tokenization, attention, transformers, sampling | 4–5 | `mini-gpt`: a small GPT trained on a domain corpus | ⬜ |
+| 3 | [LLM APIs, prompt & context engineering, structured outputs](PLAN.md#module-3--llm-apis-prompt--context-engineering-structured-outputs) | 6–7 | `alarm-normalizer`: multi-vendor alarms → validated canonical objects | ⬜ |
+| 4 | [Embeddings, vector search & RAG](PLAN.md#module-4--embeddings-vector-search--rag) | 8–10 | `golden-book-rag`: Q&A over alarm dictionaries, runbooks and specs | ⬜ |
+| 5 | [Evaluation: making quality measurable](PLAN.md#module-5--evaluation-making-quality-measurable) | 11–12 | `evalkit`: a reusable eval harness with a CI gate | ⬜ |
+| 6 | [Agents, tool use & multi-agent systems](PLAN.md#module-6--agents-tool-use--multi-agent-systems) | 13–15 | `rca-agent`: alarm-storm triage and root-cause hypotheses (portfolio #1) | ⬜ |
+| 7 | [MCP & agentic coding](PLAN.md#module-7--mcp--agentic-coding) | 16–17 | `fmu-mcp-server`: fault-management tools over MCP | ⬜ |
+| 8 | [Fine-tuning & open models](PLAN.md#module-8--fine-tuning--open-models) | 18–19 | `alarm-slm`: an on-prem small model vs. a frontier model | ⬜ |
+| 9 | [Production LLMOps](PLAN.md#module-9--production-llmops) | 20–21 | Productionise `golden-book-rag` + `rca-agent` (portfolio #2) | ⬜ |
+| 10 | [Security, guardrails & responsible AI](PLAN.md#module-10--security-guardrails--responsible-ai) | 22 | `SECURITY.md`, threat model, red-team suite | ⬜ |
+| — | [Capstone & portfolio](PLAN.md#capstone--portfolio) | 23–24 | Polish the 3 portfolio systems, demos, write-ups | ⬜ |
 
 Legend: ✅ done · 🟡 in progress · ⬜ not started
+
+**Full details** (topics, materials, exercises, projects and checkpoints for every module, plus the
+week-by-week schedule and resource index) are in **[PLAN.md](PLAN.md)**. Click a module name above to jump to it.
 
 ## What's in the repo
 
