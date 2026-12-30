@@ -1,0 +1,1154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AckState": {
+      "enum": [
+        "unacknowledged",
+        "acknowledged"
+      ],
+      "title": "AckState",
+      "type": "string"
+    },
+    "AlarmRef": {
+      "additionalProperties": false,
+      "description": "Points to another alarm (used for parent and correlated alarms).",
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "id": {
+          "description": "The identifier of the referred entity",
+          "title": "id",
+          "type": "string"
+        },
+        "href": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hyperlink reference",
+          "title": "href"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the referred entity",
+          "title": "name"
+        },
+        "@referredType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The actual type of the target instance",
+          "title": "@referredType"
+        }
+      },
+      "required": [
+        "@type",
+        "id"
+      ],
+      "title": "AlarmRef",
+      "type": "object"
+    },
+    "AlarmState": {
+      "enum": [
+        "raised",
+        "updated",
+        "cleared"
+      ],
+      "title": "AlarmState",
+      "type": "string"
+    },
+    "AlarmType": {
+      "enum": [
+        "communicationsAlarm",
+        "processingErrorAlarm",
+        "environmentalAlarm",
+        "qualityOfServiceAlarm",
+        "equipmentAlarm",
+        "integrityViolation",
+        "operationalViolation",
+        "physicalViolation",
+        "securityService",
+        "mechanismViolation",
+        "timeDomainViolation"
+      ],
+      "title": "AlarmType",
+      "type": "string"
+    },
+    "AlarmedObjectRef": {
+      "additionalProperties": false,
+      "description": "Points to the managed object (a port, a power supply, a server...) that has the problem.",
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "id": {
+          "description": "The identifier of the referred entity",
+          "title": "id",
+          "type": "string"
+        },
+        "href": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hyperlink reference",
+          "title": "href"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the referred entity",
+          "title": "name"
+        },
+        "@referredType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The actual type of the target instance",
+          "title": "@referredType"
+        }
+      },
+      "required": [
+        "@type",
+        "id"
+      ],
+      "title": "AlarmedObjectRef",
+      "type": "object"
+    },
+    "Comment": {
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "userId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The user commenting the alarm",
+          "title": "userId"
+        },
+        "systemId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The system on which the client set the comment",
+          "title": "systemId"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The time of the comment",
+          "title": "time"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The text of the comment",
+          "title": "comment"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Comment",
+      "type": "object"
+    },
+    "CrossedThresholdInformation": {
+      "additionalProperties": false,
+      "description": "Details of a threshold crossing, e.g. 'CPU went above 90%'. Not Extensible in the spec (no @type).",
+      "properties": {
+        "threshold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThresholdRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "threshold"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The threshold crossing direction: up or down",
+          "title": "direction"
+        },
+        "granularity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How often the indicator is evaluated, e.g. 15 minutes",
+          "title": "granularity"
+        },
+        "indicatorName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the indicator that crossed the threshold",
+          "title": "indicatorName"
+        },
+        "indicatorUnit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unit of the indicator",
+          "title": "indicatorUnit"
+        },
+        "observedValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Value of the indicator that crossed the threshold",
+          "title": "observedValue"
+        },
+        "thresholdCrossingDescription": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Further information on the crossing",
+          "title": "thresholdCrossingDescription"
+        }
+      },
+      "title": "CrossedThresholdInformation",
+      "type": "object"
+    },
+    "PerceivedSeverity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor",
+        "warning",
+        "indeterminate",
+        "cleared"
+      ],
+      "title": "PerceivedSeverity",
+      "type": "string"
+    },
+    "PlannedOutageIndicator": {
+      "enum": [
+        "InService",
+        "OutOfService"
+      ],
+      "title": "PlannedOutageIndicator",
+      "type": "string"
+    },
+    "RelatedPlace": {
+      "additionalProperties": false,
+      "description": "A place linked to the alarm. The nested Place is kept generic: modelling it is out of scope.",
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "role"
+        },
+        "relatedPlace": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "relatedPlace"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "RelatedPlace",
+      "type": "object"
+    },
+    "ServiceRef": {
+      "additionalProperties": false,
+      "description": "Points to a service affected by the alarm.",
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "id": {
+          "description": "The identifier of the referred entity",
+          "title": "id",
+          "type": "string"
+        },
+        "href": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hyperlink reference",
+          "title": "href"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the referred entity",
+          "title": "name"
+        },
+        "@referredType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The actual type of the target instance",
+          "title": "@referredType"
+        }
+      },
+      "required": [
+        "@type",
+        "id"
+      ],
+      "title": "ServiceRef",
+      "type": "object"
+    },
+    "ThresholdRef": {
+      "additionalProperties": false,
+      "description": "Points to the threshold definition that was crossed.",
+      "properties": {
+        "@type": {
+          "description": "When sub-classing, this defines the sub-class entity name",
+          "title": "@type",
+          "type": "string"
+        },
+        "@baseType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When sub-classing, this defines the super-class",
+          "title": "@baseType"
+        },
+        "@schemaLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A URI to a JSON-Schema file that defines additional attributes",
+          "title": "@schemaLocation"
+        },
+        "id": {
+          "description": "The identifier of the referred entity",
+          "title": "id",
+          "type": "string"
+        },
+        "href": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hyperlink reference",
+          "title": "href"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the referred entity",
+          "title": "name"
+        },
+        "@referredType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The actual type of the target instance",
+          "title": "@referredType"
+        }
+      },
+      "required": [
+        "@type",
+        "id"
+      ],
+      "title": "ThresholdRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An alarm as defined by ITU-T X.733: something is wrong with a managed object.",
+  "properties": {
+    "@type": {
+      "description": "When sub-classing, this defines the sub-class entity name",
+      "title": "@type",
+      "type": "string"
+    },
+    "@baseType": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When sub-classing, this defines the super-class",
+      "title": "@baseType"
+    },
+    "@schemaLocation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A URI to a JSON-Schema file that defines additional attributes",
+      "title": "@schemaLocation"
+    },
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unique identifier",
+      "title": "id"
+    },
+    "href": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Hyperlink reference",
+      "title": "href"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlarmState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The alarm state during its life cycle",
+      "title": "state"
+    },
+    "alarmType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlarmType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Category of the alarm (X.733 8.1.1)",
+      "title": "alarmType"
+    },
+    "perceivedSeverity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PerceivedSeverity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "How serious the alarm is (X.733)",
+      "title": "perceivedSeverity"
+    },
+    "probableCause": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Probable cause (X.733 / 3GPP TS 32.111-2 Annex B)",
+      "title": "probableCause"
+    },
+    "specificProblem": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "More specific information about the alarm",
+      "title": "specificProblem"
+    },
+    "alarmDetails": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Further information on the alarm",
+      "title": "alarmDetails"
+    },
+    "proposedRepairedActions": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Proposed repair actions, if known",
+      "title": "proposedRepairedActions"
+    },
+    "alarmedObjectType": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Type (class) of the managed object",
+      "title": "alarmedObjectType"
+    },
+    "alarmedObject": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlarmedObjectRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The managed object with the problem",
+      "title": "alarmedObject"
+    },
+    "affectedService": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ServiceRef"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Services affected by the alarm",
+      "title": "affectedService"
+    },
+    "place": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/RelatedPlace"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Places linked to the alarm",
+      "title": "place"
+    },
+    "externalAlarmId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Identifier of the alarm in the source system",
+      "title": "externalAlarmId"
+    },
+    "sourceSystemId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Source system identity",
+      "title": "sourceSystemId"
+    },
+    "reportingSystemId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Reporting system identity",
+      "title": "reportingSystemId"
+    },
+    "alarmRaisedTime": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When the alarm occurred at its source",
+      "title": "alarmRaisedTime"
+    },
+    "alarmReportingTime": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When the owning OSS reported it",
+      "title": "alarmReportingTime"
+    },
+    "alarmChangedTime": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When the alarm was last changed",
+      "title": "alarmChangedTime"
+    },
+    "alarmClearedTime": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When the alarm was cleared at source",
+      "title": "alarmClearedTime"
+    },
+    "ackState": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AckState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Acknowledgement state",
+      "title": "ackState"
+    },
+    "ackSystemId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "System that last changed ackState",
+      "title": "ackSystemId"
+    },
+    "ackUserId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "User who last changed ackState",
+      "title": "ackUserId"
+    },
+    "clearSystemId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "System where the clearing user is located",
+      "title": "clearSystemId"
+    },
+    "clearUserId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "User who cleared the alarm",
+      "title": "clearUserId"
+    },
+    "comment": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Comment"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Comments entered on the alarm",
+      "title": "comment"
+    },
+    "alarmEscalation": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether the alarm has been escalated",
+      "title": "alarmEscalation"
+    },
+    "isRootCause": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether this alarm is a root cause alarm",
+      "title": "isRootCause"
+    },
+    "parentAlarm": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/AlarmRef"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Parent (root cause) alarms",
+      "title": "parentAlarm"
+    },
+    "correlatedAlarm": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/AlarmRef"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Alarms correlated to this one",
+      "title": "correlatedAlarm"
+    },
+    "serviceAffecting": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether the alarm affects service",
+      "title": "serviceAffecting"
+    },
+    "plannedOutageIndicator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlannedOutageIndicator"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether the managed object is in planned outage",
+      "title": "plannedOutageIndicator"
+    },
+    "crossedThresholdInformation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CrossedThresholdInformation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Details of the threshold that was crossed",
+      "title": "crossedThresholdInformation"
+    }
+  },
+  "required": [
+    "@type"
+  ],
+  "title": "Alarm",
+  "type": "object"
+}

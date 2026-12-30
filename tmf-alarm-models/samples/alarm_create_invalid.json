@@ -1,0 +1,19 @@
+{
+  "externalAlarmId": "5551212",
+  "state": "raised",
+  "@type": "Alarm",
+  "alarmType": "environmentalAlarm",
+  "perceivedSeverity": "high",
+  "specificProblem": "ps=3,sl=1,in=8",
+  "alarmedObjectType": "NePowerSupply",
+  "alarmedObject": {
+    "@type": "AlarmedObjectRef",
+    "@referredType": "Resource",
+    "id": "93051825",
+    "href": "/resourceInventoryManagement/v5/resource/93051825"
+  },
+  "sourceSystemId": "ems-1",
+  "alarmRaisedTime": "2019-07-03T03:32:17",
+  "alarmReportingTime": "2019-07-03T03:32:17.552Z",
+  "alarmDetail": "voltage=204"
+}

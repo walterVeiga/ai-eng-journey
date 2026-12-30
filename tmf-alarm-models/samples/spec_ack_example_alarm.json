@@ -1,0 +1,31 @@
+{
+  "id": "8675399",
+  "href": "/alarmManagement/v5/alarm/8675399",
+  "@type": "Alarm",
+  "externalAlarmId": "5551234",
+  "state": "raised",
+  "alarmType": "Equipment Alarm",
+  "perceivedSeverity": "minor",
+  "probableCause": "powerSupplyFailure",
+  "specificProblem": "ch=1,ps=3",
+  "alarmedObjectType": "Chassis",
+  "alarmedObject": {
+    "@type": "Resource",
+    "id": "95830731",
+    "href": "/resourceInventoryManagement/v5/resource/95830731"
+  },
+  "sourceSystemId": "ems-1",
+  "alarmRaisedTime": "2019-07-03T03:32:17.843Z",
+  "alarmReportingTime": "2019-07-03T03:32:18.102Z",
+  "ackSystemId": "ems-1",
+  "ackUserId": "bob@example.net",
+  "ackTime": "2019-07-03T03:33:12.623Z",
+  "ackState": "acknowledged",
+  "parentAlarm": [
+    {
+      "@type": "Alarm",
+      "id": "8675309",
+      "href": "/alarmManagement/v5/alarm/868675309"
+    }
+  ]
+}

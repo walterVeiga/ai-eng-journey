@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+# downloaded from TM Forum (see TUTORIAL.md, Part 0)
+spec/
